@@ -7,7 +7,10 @@ async function join(page: Page) {
   })
   await page.goto('/')
   await page.getByRole('link', { name: 'Join as guest', exact: true }).click()
+  // The sign-in site swaps its form in place; fill it only once that has settled.
+  await page.waitForLoadState('networkidle')
   await page.getByLabel('Display name').fill('Daily tester')
+  await expect(page.getByLabel('Display name')).toHaveValue('Daily tester')
   const terms = page.getByRole('checkbox', { name: /agree to the terms/ })
   await terms.focus()
   await terms.press('Space')
@@ -758,7 +761,9 @@ test('recurring activities, mobile layout and guest deletion warning', async ({ 
   const logout = page.getByRole('dialog', { name: 'Log out and delete guest data?' })
   await expect(logout).toContainText('permanently deletes')
   await logout.getByRole('button', { name: 'Log out', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Homelab accounts' })).toBeVisible()
+  // The sign-in site reopens on the last tab used, which for a guest is /guest.
+  await expect(page).toHaveURL(/\/(login|guest)\?return=/)
+  await expect(page.getByRole('link', { name: 'Join as guest', exact: true })).toBeVisible()
 })
 
 test('two tabs cannot silently overwrite the same entry', async ({ page }) => {

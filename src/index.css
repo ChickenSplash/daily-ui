@@ -164,9 +164,8 @@ small,
   background: var(--accent-bg);
   border-radius: 13px 13px 13px 3px;
   color: var(--accent);
-  font-family: Georgia, serif;
-  font-size: 30px;
-  font-style: italic;
+  font-size: 28px;
+  font-weight: 600;
 }
 .app-header nav {
   display: flex;
@@ -416,11 +415,10 @@ small,
 }
 .day-heading h1,
 .day-heading .date-outgoing {
-  font-family: Georgia, 'Times New Roman', serif;
   white-space: nowrap;
-  font-size: clamp(25px, 3vw, 34px);
-  font-weight: 400;
-  letter-spacing: -0.8px;
+  font-size: clamp(24px, 2.6vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.6px;
   margin: 9px 0 10px;
 }
 .day-sections {
@@ -686,8 +684,6 @@ small,
   opacity: 0.65;
   position: absolute;
   pointer-events: none;
-  font-family: Georgia, serif;
-  font-style: italic;
 }
 .tiptap h2 {
   font-size: 22px;
